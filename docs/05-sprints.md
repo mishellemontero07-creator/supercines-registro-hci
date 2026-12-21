@@ -20,16 +20,18 @@ Se realizaron pruebas manuales de las seis historias implementadas:
 
 Las seis historias quedaron marcadas como **Hecha** después de las pruebas manuales. Todavía está pendiente comprobar el funcionamiento desde el enlace público de GitHub Pages en un celular real.
 
+
 ### Qué se hizo
 
 | Historia | Qué se construyó | Quién la revisó | Commit |
 |---|---|---|---|
-| HU-01 | Flujo simulado de registro por correo, validación básica del formulario, aceptación de términos, consulta visual de documentos y confirmación de éxito. No se guarda la contraseña. | Pendiente de revisión del equipo | Pendiente |
-| HU-02 | Botón accesible del ojo para mostrar u ocultar la contraseña sin cambiar su contenido. | Pendiente de revisión del equipo | Pendiente |
-| HU-03 | Validación de nombre, apellido, correo, contraseña y confirmación; muestra mensajes junto a los campos incorrectos y bloquea el avance. El celular sigue opcional y no se borran los valores al corregir errores. | Pendiente de revisión del equipo | Pendiente |
-| HU-05 | Consulta de Términos y Condiciones y Política de Privacidad; al regresar se conservan los datos ingresados y las selecciones obligatoria y opcional. | Pendiente de revisión manual del equipo | Pendiente |
-| HU-06 | Al intentar crear la cuenta sin aceptar los términos obligatorios, se resalta la sección y se muestra el mensaje exacto del Figma; el error se limpia al aceptar. | Pendiente de revisión manual del equipo | Pendiente |
-| HU-11 | Separación visual entre consentimiento obligatorio y promociones opcionales; permite completar el registro con promociones activadas o desactivadas. La selección se guarda como booleano junto con los datos no sensibles; nunca la contraseña. | Pendiente de revisión manual del equipo | Pendiente |
+| HU-01 | Flujo simulado de registro por correo, validación básica del formulario, aceptación de términos, consulta visual de documentos y confirmación de éxito. No se guarda la contraseña. | Gabriela Montero (prueba manual) | Ver historial de GitHub |
+| HU-02 | Botón accesible del ojo para mostrar u ocultar la contraseña sin cambiar su contenido. | Gabriela Montero (prueba manual) | Ver historial de GitHub |
+| HU-03 | Validación de nombre, apellido, correo, contraseña y confirmación; muestra mensajes junto a los campos incorrectos y bloquea el avance. El celular sigue siendo opcional y no se borran los valores al corregir errores. | Gabriela Montero (prueba manual) | Ver historial de GitHub |
+| HU-05 | Consulta de Términos y Condiciones y Política de Privacidad; al regresar se conservan los datos ingresados y las selecciones obligatorias y opcionales. | Gabriela Montero (prueba manual) | Ver historial de GitHub |
+| HU-06 | Al intentar crear la cuenta sin aceptar los términos obligatorios, se resalta la sección y se muestra el mensaje exacto del Figma; el error desaparece al corregirlo. | Gabriela Montero (prueba manual) | Ver historial de GitHub |
+| HU-11 | Separación visual entre consentimiento obligatorio y promociones opcionales; permite completar el registro con promociones activadas o desactivadas. La selección se guarda como booleano junto con los datos no sensibles; nunca la contraseña. | Gabriela Montero (prueba manual) | Ver historial de GitHub |
+
 
 ### Pruebas automáticas de funcionamiento
 
@@ -44,10 +46,10 @@ Se ejecutaron pruebas automatizadas en el navegador. El guardado se interceptó 
 | Vista móvil | A 390 px no hubo desbordamiento horizontal; la casilla y el botón de crear cumplieron el objetivo táctil mínimo de 44 px y se mostró el error legal. |
 
 ### Prueba con el equipo vecino (ficha de la clase)
+En esta etapa no se realizó una nueva prueba con el equipo vecino. Se documentaron las pruebas automatizadas y las pruebas manuales del flujo de registro realizadas durante el desarrollo.
 
-- **¿Terminó la tarea?** TODO: sí sin ayuda, sí con ayuda o no
-- **Dónde se trabó:** TODO
-- **Sugerencia:** TODO
+No se reportan resultados de participantes que no hayan realizado la prueba.
+
 
 ### Diferencias con el Figma y decisión
 
@@ -58,10 +60,18 @@ Se ejecutaron pruebas automatizadas en el navegador. El guardado se interceptó 
 | El logotipo se representa con el texto “SUPERCINES”. | Se deja por ahora | El repositorio no incluye un archivo de logotipo independiente; se evitó crear un recurso gráfico aproximado. |
 | Los mensajes de validación aparecen junto al campo después de interactuar con él; el formulario inicial conserva el estado visual del Figma. | Se deja por ahora | El criterio de HU-03 pide indicar errores y bloquear el avance; respuestas abiertas del P2 (n=48) pidieron instrucciones más claras y requisitos de contraseña más visibles. |
 
+
 ### Fidelidad al cerrar el sprint
 
-- **Cómo se ve** (baja, media o alta): TODO
-- **Qué hace** (baja, media o alta): TODO
+- **Cómo se ve:** Media. Se conservaron las pantallas principales, la estructura del registro y los colores del Figma, aunque existen diferencias visuales documentadas.
+- **Qué hace:** Alta dentro del alcance del Sprint 1. Las seis historias implementadas pasaron las pruebas manuales realizadas.
+
+### Al cerrar: qué sigue y qué nos frena
+
+Se completaron las seis historias del Sprint 1 y se publicó la aplicación en GitHub Pages.
+
+Queda pendiente comprobar el funcionamiento desde un celular físico y terminar la revisión final de accesibilidad y documentación. Los métodos de registro social y otras funcionalidades permanecen fuera del alcance de esta entrega.
+
 
 ### Al cerrar: qué sigue y qué nos frena
 

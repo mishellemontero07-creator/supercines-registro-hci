@@ -46,7 +46,10 @@ Los pasos serán:
 
 Después de publicar, los nuevos cambios se enviarán mediante GitHub Desktop para actualizar la aplicación.
 
-**Estado actual:** Publicación pendiente. La URL pública se agregará cuando GitHub Pages esté configurado y funcionando.
+**Estado actual:** 
+**URL pública:** https://mishellemontero07-creator.github.io/supercines-registro-hci/
+
+**Estado de publicación:** Publicada mediante GitHub Pages, desde la rama `main` y la carpeta `/(root)`.
 
 ## Qué tendría que saber otra persona para seguir
 
