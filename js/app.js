@@ -35,8 +35,18 @@ document.addEventListener('DOMContentLoaded', function () { mostrar(pantallaDeLa
 document.addEventListener('DOMContentLoaded', function () {
   const formulario = document.getElementById('formulario-registro');
   const botonContinuar = document.getElementById('continuar-formulario');
+  const entradaContrasena = document.getElementById('contrasena');
+  const botonVisibilidad = document.getElementById('visibilidad-contrasena');
   const casillaTerminos = document.getElementById('aceptar-terminos');
   const botonCrear = document.getElementById('crear-cuenta');
+
+  botonVisibilidad.addEventListener('click', function () {
+    const mostrarContrasena = entradaContrasena.type === 'password';
+    // Cambiar el tipo del campo conserva el valor ingresado.
+    entradaContrasena.type = mostrarContrasena ? 'text' : 'password';
+    botonVisibilidad.setAttribute('aria-label', mostrarContrasena ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    botonVisibilidad.setAttribute('aria-pressed', String(mostrarContrasena));
+  });
 
   function formularioValido() {
     const datos = new FormData(formulario);

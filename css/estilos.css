@@ -127,6 +127,31 @@ input:not([type="checkbox"]) {
 input:focus-visible { border-color: var(--color-focus); }
 .campos-dobles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
 .etiqueta-opcional { float: right; color: var(--color-on-surface-muted); font-weight: 400; }
+.campo-con-visibilidad { position: relative; display: block; }
+.campo-con-visibilidad input { padding-right: calc(var(--touch-target) + var(--space-sm)); }
+.boton-ojo {
+  position: absolute;
+  top: var(--space-xs);
+  right: 0;
+  display: inline-flex;
+  width: var(--touch-target);
+  height: var(--control-height);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rounded-sm);
+  color: var(--color-on-surface-muted);
+  background: transparent;
+  cursor: pointer;
+}
+.icono-ojo {
+  width: var(--font-size-label);
+  height: var(--font-size-label);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--border-width-strong);
+}
 .requisitos { padding: var(--space-md); border-radius: var(--rounded-md); background: var(--color-surface-alt); }
 .requisitos p { margin: 0 0 var(--space-xs); font-weight: var(--font-weight-bold); }
 .requisitos ul { margin: 0; padding-left: var(--space-lg); }

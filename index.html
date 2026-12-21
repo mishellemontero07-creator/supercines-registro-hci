@@ -62,7 +62,15 @@
           <input name="celular" type="tel" autocomplete="tel" placeholder="09 999 9999">
         </label>
         <label>Contraseña
-          <input name="contrasena" type="password" autocomplete="new-password" minlength="8" maxlength="20" required>
+          <span class="campo-con-visibilidad">
+            <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" minlength="8" maxlength="20" required>
+            <button class="boton-ojo" id="visibilidad-contrasena" type="button" aria-label="Mostrar contraseña" aria-pressed="false" aria-controls="contrasena">
+              <svg class="icono-ojo" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </span>
         </label>
         <div class="requisitos">
           <p>Tu contraseña debe incluir:</p>

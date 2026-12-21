@@ -12,6 +12,7 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 | Historia | Qué se construyó | Quién la revisó | Commit |
 |---|---|---|---|
 | HU-01 | Flujo simulado de registro por correo, validación básica del formulario, aceptación de términos, consulta visual de documentos y confirmación de éxito. No se guarda la contraseña. | Pendiente de revisión del equipo | Pendiente |
+| HU-02 | Botón accesible del ojo para mostrar u ocultar la contraseña sin cambiar su contenido. | Pendiente de revisión del equipo | Pendiente |
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
@@ -24,7 +25,7 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 | Diferencia | ¿La dejamos o la corregimos? | Dato o razón |
 |---|---|---|
 | En esta entrega se muestra solo la opción de correo; no se incluyen los métodos sociales del Figma. | Se deja por ahora | Alcance solicitado: solo HU-01; HU-04 y HU-10 corresponden a métodos sociales fuera de esta historia. |
-| No se implementan el control de visibilidad de contraseña, los errores detallados del formulario, el estado de error de términos ni la preferencia promocional interactiva. | Se deja por ahora | Alcance solicitado: solo HU-01; esas funciones corresponden a HU-02, HU-03, HU-06 y HU-11. |
+| No se implementan los errores detallados del formulario, el estado de error de términos ni la preferencia promocional interactiva. | Se deja por ahora | Alcance solicitado: HU-01 y HU-02; las funciones pendientes corresponden a HU-03, HU-06 y HU-11. |
 | “Explorar películas” e “Ir a mi cuenta” aparecen desactivados en la confirmación. | Se deja por ahora | El criterio de HU-01 termina al mostrar el registro exitoso; no se definieron pantallas de destino para esas acciones. |
 | El logotipo se representa con el texto “SUPERCINES”. | Se deja por ahora | El repositorio no incluye un archivo de logotipo independiente; se evitó crear un recurso gráfico aproximado. |
 
