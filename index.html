@@ -48,22 +48,29 @@
       <p class="texto-secundario">Completa los datos necesarios. El celular es opcional.</p>
       <form id="formulario-registro" novalidate>
         <div class="campos-dobles">
-          <label>Nombre
-            <input name="nombre" autocomplete="given-name" placeholder="Ej. Maria" required>
-          </label>
-          <label>Apellido
-            <input name="apellido" autocomplete="family-name" placeholder="Ej. Pérez" required>
-          </label>
+          <div>
+            <label>Nombre
+              <input name="nombre" autocomplete="given-name" placeholder="Ej. Maria" aria-describedby="error-nombre" required>
+            </label>
+            <p class="mensaje-error" id="error-nombre" aria-live="polite" hidden></p>
+          </div>
+          <div>
+            <label>Apellido
+              <input name="apellido" autocomplete="family-name" placeholder="Ej. Pérez" aria-describedby="error-apellido" required>
+            </label>
+            <p class="mensaje-error" id="error-apellido" aria-live="polite" hidden></p>
+          </div>
         </div>
         <label>Correo electrónico
-          <input name="correo" type="email" autocomplete="email" placeholder="tu@email.com" required>
+          <input name="correo" type="email" autocomplete="email" placeholder="tu@email.com" aria-describedby="error-correo" required>
         </label>
+        <p class="mensaje-error" id="error-correo" aria-live="polite" hidden></p>
         <label>Número de celular <span class="etiqueta-opcional">Opcional</span>
           <input name="celular" type="tel" autocomplete="tel" placeholder="09 999 9999">
         </label>
         <label>Contraseña
           <span class="campo-con-visibilidad">
-            <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" minlength="8" maxlength="20" required>
+            <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" minlength="8" aria-describedby="requisitos-contrasena error-contrasena" required>
             <button class="boton-ojo" id="visibilidad-contrasena" type="button" aria-label="Mostrar contraseña" aria-pressed="false" aria-controls="contrasena">
               <svg class="icono-ojo" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
                 <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
@@ -72,7 +79,8 @@
             </button>
           </span>
         </label>
-        <div class="requisitos">
+        <p class="mensaje-error" id="error-contrasena" aria-live="polite" hidden></p>
+        <div class="requisitos" id="requisitos-contrasena">
           <p>Tu contraseña debe incluir:</p>
           <ul>
             <li>Entre 8 y 20 caracteres</li>
@@ -81,8 +89,9 @@
           </ul>
         </div>
         <label>Confirmar contraseña
-          <input name="confirmacion" type="password" autocomplete="new-password" required>
+          <input name="confirmacion" type="password" autocomplete="new-password" aria-describedby="error-confirmacion" required>
         </label>
+        <p class="mensaje-error" id="error-confirmacion" aria-live="polite" hidden></p>
         <p class="ayuda-formulario">El botón se activará cuando completes correctamente los campos necesarios.</p>
         <div class="acciones acciones-abajo">
           <button class="boton principal ancho" id="continuar-formulario" type="submit" disabled>Continuar</button>

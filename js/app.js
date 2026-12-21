@@ -39,6 +39,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const botonVisibilidad = document.getElementById('visibilidad-contrasena');
   const casillaTerminos = document.getElementById('aceptar-terminos');
   const botonCrear = document.getElementById('crear-cuenta');
+  const nombresCampos = ['nombre', 'apellido', 'correo', 'contrasena', 'confirmacion'];
+  const camposTocados = new Set();
 
   botonVisibilidad.addEventListener('click', function () {
     const mostrarContrasena = entradaContrasena.type === 'password';
@@ -48,33 +50,75 @@ document.addEventListener('DOMContentLoaded', function () {
     botonVisibilidad.setAttribute('aria-pressed', String(mostrarContrasena));
   });
 
-  function formularioValido() {
-    const datos = new FormData(formulario);
-    const nombre = String(datos.get('nombre')).trim();
-    const apellido = String(datos.get('apellido')).trim();
-    const correo = formulario.elements.correo;
-    const contrasena = formulario.elements.contrasena.value;
-    const confirmacion = formulario.elements.confirmacion.value;
-    const tieneLetra = /\p{L}/u.test(contrasena);
-    const tieneNumero = /\d/.test(contrasena);
+  function mensajeDeError(nombre) {
+    const campo = formulario.elements[nombre];
+    const valor = campo.value;
 
-    return nombre.length > 0 &&
-      apellido.length > 0 &&
-      correo.validity.valid &&
-      contrasena.length >= 8 &&
-      contrasena.length <= 20 &&
-      tieneLetra &&
-      tieneNumero &&
-      contrasena === confirmacion;
+    if (nombre === 'nombre' && !valor.trim()) return 'Ingresa tu nombre.';
+    if (nombre === 'apellido' && !valor.trim()) return 'Ingresa tu apellido.';
+    if (nombre === 'correo') {
+      if (!valor.trim()) return 'Ingresa tu correo electrónico.';
+      if (!campo.validity.valid) return 'Ingresa un correo electrónico válido.';
+    }
+    if (nombre === 'contrasena') {
+      if (!valor) return 'Ingresa una contraseña.';
+      const errores = [];
+      if (valor.length < 8 || valor.length > 20) errores.push('Usa entre 8 y 20 caracteres.');
+      if (!/\p{L}/u.test(valor)) errores.push('Incluye al menos una letra.');
+      if (!/\d/.test(valor)) errores.push('Incluye al menos un número.');
+      return errores.join(' ');
+    }
+    if (nombre === 'confirmacion') {
+      if (!valor) return 'Confirma tu contraseña.';
+      if (valor !== entradaContrasena.value) return 'Las contraseñas no coinciden.';
+    }
+    return '';
   }
 
-  formulario.addEventListener('input', function () {
+  function formularioValido() {
+    return nombresCampos.every(function (nombre) {
+      return mensajeDeError(nombre) === '';
+    });
+  }
+
+  function actualizarFormulario() {
+    nombresCampos.forEach(function (nombre) {
+      const campo = formulario.elements[nombre];
+      const mensaje = document.getElementById('error-' + nombre);
+      const textoError = mensajeDeError(nombre);
+      const mostrarError = camposTocados.has(nombre) && textoError !== '';
+
+      campo.setAttribute('aria-invalid', String(mostrarError));
+      mensaje.textContent = mostrarError ? textoError : '';
+      mensaje.hidden = !mostrarError;
+    });
     botonContinuar.disabled = !formularioValido();
+  }
+
+  formulario.addEventListener('input', function (evento) {
+    if (nombresCampos.includes(evento.target.name)) camposTocados.add(evento.target.name);
+    actualizarFormulario();
+  });
+
+  formulario.addEventListener('focusout', function (evento) {
+    if (nombresCampos.includes(evento.target.name)) {
+      camposTocados.add(evento.target.name);
+      actualizarFormulario();
+    }
   });
 
   formulario.addEventListener('submit', function (evento) {
     evento.preventDefault();
-    if (formularioValido()) irA('terminos-preferencias');
+    nombresCampos.forEach(function (nombre) { camposTocados.add(nombre); });
+    actualizarFormulario();
+    if (!formularioValido()) {
+      const primerCampoInvalido = nombresCampos.find(function (nombre) {
+        return mensajeDeError(nombre) !== '';
+      });
+      if (primerCampoInvalido) formulario.elements[primerCampoInvalido].focus();
+      return;
+    }
+    irA('terminos-preferencias');
   });
 
   casillaTerminos.addEventListener('change', function () {
@@ -95,4 +139,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     irA('registro-exitoso');
   });
+
+  actualizarFormulario();
 });

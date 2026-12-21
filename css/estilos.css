@@ -129,6 +129,7 @@ input:focus-visible { border-color: var(--color-focus); }
 .etiqueta-opcional { float: right; color: var(--color-on-surface-muted); font-weight: 400; }
 .campo-con-visibilidad { position: relative; display: block; }
 .campo-con-visibilidad input { padding-right: calc(var(--touch-target) + var(--space-sm)); }
+.mensaje-error { margin: var(--space-xs) 0 0; color: var(--color-error); }
 .boton-ojo {
   position: absolute;
   top: var(--space-xs);
