@@ -7,6 +7,19 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 - **Objetivo:** Completar el flujo principal de registro, permitiendo consultar condiciones, corregir errores y registrarse sin aceptar publicidad.
 - **Historias:** HU-01, HU-02, HU-03, HU-05, HU-06, HU-11
 
+### Pruebas manuales del Sprint 1
+
+Se realizaron pruebas manuales de las seis historias implementadas:
+
+- **HU-01:** Se completó correctamente el registro con correo electrónico y se mostró la pantalla de confirmación.
+- **HU-02:** Se comprobó que es posible mostrar y ocultar la contraseña sin modificarla.
+- **HU-03:** Se verificaron las validaciones de los campos y que el formulario permite avanzar cuando los datos son correctos.
+- **HU-05:** Se consultaron los Términos y Condiciones y la Política de Privacidad, y se regresó sin perder la información.
+- **HU-06:** Se comprobó que aparece un mensaje de error al intentar registrarse sin aceptar los términos obligatorios.
+- **HU-11:** Se confirmó que las promociones son opcionales y que se puede crear una cuenta sin aceptarlas.
+
+Las seis historias quedaron marcadas como **Hecha** después de las pruebas manuales. Todavía está pendiente comprobar el funcionamiento desde el enlace público de GitHub Pages en un celular real.
+
 ### Qué se hizo
 
 | Historia | Qué se construyó | Quién la revisó | Commit |
