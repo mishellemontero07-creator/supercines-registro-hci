@@ -78,3 +78,17 @@ Queda pendiente comprobar el funcionamiento desde un celular físico y terminar 
 TODO
 
 <!-- Copien el bloque "Sprint 1" para los sprints 2, 3 y 4. -->
+## Consideraciones para las pruebas finales
+
+Antes de realizar la entrega del proyecto, es importante comprobar que las funcionalidades implementadas respondan correctamente a las necesidades identificadas durante las etapas anteriores.
+
+Se deben considerar los siguientes aspectos:
+
+- Verificar que el formulario de registro se visualice correctamente.
+- Comprobar que los campos obligatorios tengan sus respectivas validaciones.
+- Revisar el funcionamiento de la opción para mostrar y ocultar la contraseña.
+- Comprobar que los mensajes de error sean claros y comprensibles.
+- Verificar que las preferencias de promociones puedan seleccionarse correctamente.
+- Revisar que la aplicación se adapte a diferentes tamaños de pantalla, tanto en celulares como en computadores.
+
+Estas comprobaciones permitirán identificar posibles errores antes de la presentación final y asegurar una mejor experiencia para los usuarios.
