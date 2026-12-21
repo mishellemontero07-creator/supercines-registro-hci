@@ -68,7 +68,8 @@
         <label>Número de celular <span class="etiqueta-opcional">Opcional</span>
           <input name="celular" type="tel" autocomplete="tel" placeholder="09 999 9999">
         </label>
-        <label>Contraseña
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
           <span class="campo-con-visibilidad">
             <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" minlength="8" aria-describedby="requisitos-contrasena error-contrasena" required>
             <button class="boton-ojo" id="visibilidad-contrasena" type="button" aria-label="Mostrar contraseña" aria-pressed="false" aria-controls="contrasena">
@@ -78,8 +79,8 @@
               </svg>
             </button>
           </span>
-        </label>
-        <p class="mensaje-error" id="error-contrasena" aria-live="polite" hidden></p>
+          <p class="mensaje-error" id="error-contrasena" aria-live="polite" hidden></p>
+        </div>
         <div class="requisitos" id="requisitos-contrasena">
           <p>Tu contraseña debe incluir:</p>
           <ul>
@@ -111,18 +112,27 @@
       <div class="tarjeta necesario">
         <p class="etiqueta-seccion">NECESARIO PARA CREAR TU CUENTA</p>
         <label class="casilla">
-          <input id="aceptar-terminos" type="checkbox">
+          <input id="aceptar-terminos" type="checkbox" aria-invalid="false" aria-describedby="nota-terminos error-terminos">
           <span>Acepto los Términos y Condiciones y la Política de Privacidad</span>
         </label>
-        <p class="nota">Debes aceptar esta opción para crear tu cuenta.</p>
+        <p class="nota" id="nota-terminos">Debes aceptar esta opción para crear tu cuenta.</p>
+        <p class="mensaje-error error-terminos" id="error-terminos" role="alert" hidden>Debes aceptar los Términos y Condiciones y la Política de Privacidad para crear tu cuenta.</p>
         <nav class="enlaces-legales" aria-label="Documentos legales">
           <a href="#/terminos-condiciones">Términos y Condiciones <span aria-hidden="true">›</span></a>
           <a href="#/politica-privacidad">Política de Privacidad <span aria-hidden="true">›</span></a>
         </nav>
         <p class="nota">Toca cada enlace para revisar su contenido.</p>
       </div>
+      <div class="tarjeta opcional">
+        <p class="etiqueta-preferencia">OPCIONAL</p>
+        <label class="casilla">
+          <input id="recibir-promociones" type="checkbox">
+          <span>Quiero recibir promociones, descuentos, estrenos y novedades de Supercines.</span>
+        </label>
+        <p class="nota">No necesitas activar esta opción para crear tu cuenta. Puedes cambiarla después desde tu cuenta.</p>
+      </div>
       <div class="acciones acciones-abajo">
-        <button class="boton principal ancho" id="crear-cuenta" type="button" disabled>Crear cuenta</button>
+        <button class="boton principal ancho" id="crear-cuenta" type="button">Crear cuenta</button>
       </div>
     </section>
 

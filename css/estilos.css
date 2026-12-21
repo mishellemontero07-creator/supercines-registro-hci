@@ -127,8 +127,9 @@ input:not([type="checkbox"]) {
 input:focus-visible { border-color: var(--color-focus); }
 .campos-dobles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
 .etiqueta-opcional { float: right; color: var(--color-on-surface-muted); font-weight: 400; }
+.campo { display: grid; gap: var(--space-xs); }
 .campo-con-visibilidad { position: relative; display: block; }
-.campo-con-visibilidad input { padding-right: calc(var(--touch-target) + var(--space-sm)); }
+.campo-con-visibilidad input { margin-top: 0; padding-right: calc(var(--touch-target) + var(--space-sm)); }
 .mensaje-error { margin: var(--space-xs) 0 0; color: var(--color-error); }
 .boton-ojo {
   position: absolute;
@@ -167,10 +168,14 @@ input:focus-visible { border-color: var(--color-focus); }
   background: var(--color-surface);
 }
 
+.tarjeta.invalida { border-color: var(--color-error); }
+.tarjeta.opcional { border-top-color: var(--color-accent); }
 .etiqueta-seccion { margin: 0 0 var(--space-sm); }
+.etiqueta-preferencia { margin: 0 0 var(--space-sm); font-weight: var(--font-weight-bold); }
 .casilla { display: flex; align-items: flex-start; gap: var(--space-sm); }
 .casilla input { width: var(--touch-target); height: var(--touch-target); flex: 0 0 var(--touch-target); accent-color: var(--color-primary); }
 .nota { margin: var(--space-xs) 0 var(--space-sm) calc(var(--touch-target) + var(--space-sm)); color: var(--color-on-surface-muted); }
+.error-terminos { margin-left: calc(var(--touch-target) + var(--space-sm)); }
 .enlaces-legales { display: grid; margin-top: var(--space-md); border-top: var(--border-width) solid var(--color-line); }
 .enlaces-legales a { display: flex; min-height: var(--touch-target); align-items: center; justify-content: space-between; border-bottom: var(--border-width) solid var(--color-line); color: var(--color-primary); font-weight: var(--font-weight-bold); text-decoration: none; }
 

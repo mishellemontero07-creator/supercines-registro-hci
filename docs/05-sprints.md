@@ -14,6 +14,21 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 | HU-01 | Flujo simulado de registro por correo, validación básica del formulario, aceptación de términos, consulta visual de documentos y confirmación de éxito. No se guarda la contraseña. | Pendiente de revisión del equipo | Pendiente |
 | HU-02 | Botón accesible del ojo para mostrar u ocultar la contraseña sin cambiar su contenido. | Pendiente de revisión del equipo | Pendiente |
 | HU-03 | Validación de nombre, apellido, correo, contraseña y confirmación; muestra mensajes junto a los campos incorrectos y bloquea el avance. El celular sigue opcional y no se borran los valores al corregir errores. | Pendiente de revisión del equipo | Pendiente |
+| HU-05 | Consulta de Términos y Condiciones y Política de Privacidad; al regresar se conservan los datos ingresados y las selecciones obligatoria y opcional. | Pendiente de revisión manual del equipo | Pendiente |
+| HU-06 | Al intentar crear la cuenta sin aceptar los términos obligatorios, se resalta la sección y se muestra el mensaje exacto del Figma; el error se limpia al aceptar. | Pendiente de revisión manual del equipo | Pendiente |
+| HU-11 | Separación visual entre consentimiento obligatorio y promociones opcionales; permite completar el registro con promociones activadas o desactivadas. La selección se guarda como booleano junto con los datos no sensibles; nunca la contraseña. | Pendiente de revisión manual del equipo | Pendiente |
+
+### Pruebas automáticas de funcionamiento
+
+Se ejecutaron pruebas automatizadas en el navegador. El guardado se interceptó durante las pruebas para no modificar el `localStorage` existente.
+
+| Historia / flujo | Resultado comprobado |
+|---|---|
+| HU-05 | Se consultaron ambos documentos y se regresó al registro; los campos y las dos selecciones se conservaron. |
+| HU-06 | Sin aceptación, se mostró el mensaje exacto “Debes aceptar los Términos y Condiciones y la Política de Privacidad para crear tu cuenta.”, se resaltó la sección y no se guardó ni completó el registro. Al aceptar, el error desapareció y se pudo continuar. |
+| HU-11 | El registro terminó correctamente con promociones activadas y también desactivadas; se capturó la preferencia correspondiente en ambos casos. |
+| Regresión HU-01, HU-02 y HU-03 | Se completó el registro válido; se comprobaron nombre vacío, correo inválido, contraseña corta y confirmación distinta, el celular opcional y que mostrar/ocultar la contraseña no cambia su contenido. El objeto de registro no incluyó la contraseña. |
+| Vista móvil | A 390 px no hubo desbordamiento horizontal; la casilla y el botón de crear cumplieron el objetivo táctil mínimo de 44 px y se mostró el error legal. |
 
 ### Prueba con el equipo vecino (ficha de la clase)
 
@@ -25,8 +40,7 @@ Un bloque por sprint. Lo actualiza el agente al terminar cada historia y lo revi
 
 | Diferencia | ¿La dejamos o la corregimos? | Dato o razón |
 |---|---|---|
-| En esta entrega se muestra solo la opción de correo; no se incluyen los métodos sociales del Figma. | Se deja por ahora | Alcance solicitado: solo HU-01; HU-04 y HU-10 corresponden a métodos sociales fuera de esta historia. |
-| No se implementan el estado de error de términos ni la preferencia promocional interactiva. | Se deja por ahora | Alcance solicitado hasta ahora: HU-01, HU-02 y HU-03; las funciones pendientes corresponden a HU-06 y HU-11. |
+| En esta entrega se muestra solo la opción de correo; no se incluyen los métodos sociales del Figma. | Se deja por ahora | Alcance del Sprint 1: HU-04 y HU-10 corresponden a métodos sociales fuera de este sprint. |
 | “Explorar películas” e “Ir a mi cuenta” aparecen desactivados en la confirmación. | Se deja por ahora | El criterio de HU-01 termina al mostrar el registro exitoso; no se definieron pantallas de destino para esas acciones. |
 | El logotipo se representa con el texto “SUPERCINES”. | Se deja por ahora | El repositorio no incluye un archivo de logotipo independiente; se evitó crear un recurso gráfico aproximado. |
 | Los mensajes de validación aparecen junto al campo después de interactuar con él; el formulario inicial conserva el estado visual del Figma. | Se deja por ahora | El criterio de HU-03 pide indicar errores y bloquear el avance; respuestas abiertas del P2 (n=48) pidieron instrucciones más claras y requisitos de contraseña más visibles. |

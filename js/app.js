@@ -38,6 +38,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const entradaContrasena = document.getElementById('contrasena');
   const botonVisibilidad = document.getElementById('visibilidad-contrasena');
   const casillaTerminos = document.getElementById('aceptar-terminos');
+  const casillaPromociones = document.getElementById('recibir-promociones');
+  const tarjetaNecesaria = document.querySelector('.tarjeta.necesario');
+  const mensajeErrorTerminos = document.getElementById('error-terminos');
   const botonCrear = document.getElementById('crear-cuenta');
   const nombresCampos = ['nombre', 'apellido', 'correo', 'contrasena', 'confirmacion'];
   const camposTocados = new Set();
@@ -121,12 +124,24 @@ document.addEventListener('DOMContentLoaded', function () {
     irA('terminos-preferencias');
   });
 
+  function limpiarErrorTerminos() {
+    tarjetaNecesaria.classList.remove('invalida');
+    mensajeErrorTerminos.hidden = true;
+    casillaTerminos.setAttribute('aria-invalid', 'false');
+  }
+
   casillaTerminos.addEventListener('change', function () {
-    botonCrear.disabled = !casillaTerminos.checked;
+    if (casillaTerminos.checked) limpiarErrorTerminos();
   });
 
   botonCrear.addEventListener('click', function () {
-    if (!casillaTerminos.checked) return;
+    if (!casillaTerminos.checked) {
+      tarjetaNecesaria.classList.add('invalida');
+      mensajeErrorTerminos.hidden = false;
+      casillaTerminos.setAttribute('aria-invalid', 'true');
+      casillaTerminos.focus();
+      return;
+    }
 
     const datos = new FormData(formulario);
     // Solo se conserva la información necesaria; la contraseña nunca se guarda.
@@ -135,7 +150,8 @@ document.addEventListener('DOMContentLoaded', function () {
       apellido: String(datos.get('apellido')).trim(),
       correo: String(datos.get('correo')).trim(),
       celular: String(datos.get('celular')).trim(),
-      aceptaTerminos: true
+      aceptaTerminos: true,
+      recibirPromociones: casillaPromociones.checked
     });
     irA('registro-exitoso');
   });
