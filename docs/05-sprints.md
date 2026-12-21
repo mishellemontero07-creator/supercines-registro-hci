@@ -18,8 +18,7 @@ Se realizaron pruebas manuales de las seis historias implementadas:
 - **HU-06:** Se comprobó que aparece un mensaje de error al intentar registrarse sin aceptar los términos obligatorios.
 - **HU-11:** Se confirmó que las promociones son opcionales y que se puede crear una cuenta sin aceptarlas.
 
-Las seis historias quedaron marcadas como **Hecha** después de las pruebas manuales. Todavía está pendiente comprobar el funcionamiento desde el enlace público de GitHub Pages en un celular real.
-
+Las seis historias quedaron marcadas como **Hecha** después de las pruebas manuales. Sin embargo, queda pendiente la revisión cruzada del equipo y la comprobación del funcionamiento desde el enlace público de GitHub Pages en un dispositivo móvil real.
 ### Qué se hizo
 
 | Historia | Qué se construyó | Quién la revisó | Commit |
