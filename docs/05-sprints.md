@@ -18,7 +18,13 @@ Se realizaron pruebas manuales de las seis historias implementadas:
 - **HU-06:** Se comprobó que aparece un mensaje de error al intentar registrarse sin aceptar los términos obligatorios.
 - **HU-11:** Se confirmó que las promociones son opcionales y que se puede crear una cuenta sin aceptarlas.
 
-Las seis historias quedaron marcadas como **Hecha** después de las pruebas manuales. Todavía está pendiente comprobar el funcionamiento desde el enlace público de GitHub Pages en un celular real.
+
+Las seis historias del Sprint 1 quedaron marcadas como **Hecha** después de las pruebas manuales.
+
+El 20 de diciembre de 2026 también se comprobó la aplicación publicada en GitHub Pages desde un celular real. Se abrió el enlace público, se realizó el flujo de registro y se llegó correctamente a la pantalla de confirmación.
+
+**Resultado:** la tarea principal funciona desde el enlace publicado tanto en computadora como en celular. No se registró una nueva prueba con el equipo vecino.
+
 
 
 ### Qué se hizo
@@ -66,29 +72,17 @@ No se reportan resultados de participantes que no hayan realizado la prueba.
 - **Cómo se ve:** Media. Se conservaron las pantallas principales, la estructura del registro y los colores del Figma, aunque existen diferencias visuales documentadas.
 - **Qué hace:** Alta dentro del alcance del Sprint 1. Las seis historias implementadas pasaron las pruebas manuales realizadas.
 
-### Al cerrar: qué sigue y qué nos frena
-
-Se completaron las seis historias del Sprint 1 y se publicó la aplicación en GitHub Pages.
-
-Queda pendiente comprobar el funcionamiento desde un celular físico y terminar la revisión final de accesibilidad y documentación. Los métodos de registro social y otras funcionalidades permanecen fuera del alcance de esta entrega.
-
 
 ### Al cerrar: qué sigue y qué nos frena
 
-TODO
 
-<!-- Copien el bloque "Sprint 1" para los sprints 2, 3 y 4. -->
-## Consideraciones para las pruebas finales
+Se completaron las seis historias de usuario del Sprint 1 y se publicó la aplicación mediante GitHub Pages.
 
-Antes de realizar la entrega del proyecto, es importante comprobar que las funcionalidades implementadas respondan correctamente a las necesidades identificadas durante las etapas anteriores.
+El flujo principal de registro se probó manualmente en computadora y desde un celular real, utilizando el enlace público.
 
-Se deben considerar los siguientes aspectos:
+Como trabajo futuro, se recomienda realizar pruebas adicionales con otros usuarios, revisar la accesibilidad y continuar con las historias de los siguientes sprints.
 
-- Verificar que el formulario de registro se visualice correctamente.
-- Comprobar que los campos obligatorios tengan sus respectivas validaciones.
-- Revisar el funcionamiento de la opción para mostrar y ocultar la contraseña.
-- Comprobar que los mensajes de error sean claros y comprensibles.
-- Verificar que las preferencias de promociones puedan seleccionarse correctamente.
-- Revisar que la aplicación se adapte a diferentes tamaños de pantalla, tanto en celulares como en computadores.
+No se presentaron problemas que impidieran completar las funcionalidades previstas para esta entrega.
 
-Estas comprobaciones permitirán identificar posibles errores antes de la presentación final y asegurar una mejor experiencia para los usuarios.
+
+
