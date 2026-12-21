@@ -3,19 +3,21 @@
 
 ## Qué usamos y por qué
 
-**Tecnología elegida:** La plantilla del curso.
+Para desarrollar nuestro prototipo de registro de Supercines utilizamos HTML, CSS y JavaScript, siguiendo la plantilla proporcionada por el profesor.
 
-Para desarrollar nuestro prototipo de Supercines decidimos utilizar HTML, CSS y JavaScript, siguiendo la plantilla proporcionada por el profesor.
+También utilizamos Visual Studio Code para trabajar en los archivos, GitHub Desktop para gestionar los cambios y GitHub Copilot como herramienta de inteligencia artificial para apoyar el desarrollo.
 
-Utilizamos Visual Studio Code para trabajar en los archivos, GitHub Desktop para gestionar los cambios y GitHub Copilot como agente de inteligencia artificial para apoyar el desarrollo.
+Elegimos estas tecnologías porque son sencillas de utilizar, no necesitan procesos de compilación y permiten desarrollar una aplicación web funcional basada en nuestro prototipo de Figma.
 
-La aplicación se publicará mediante GitHub Pages.
+**Ventajas:**
+- Son herramientas accesibles y gratuitas.
+- No requieren instalar frameworks adicionales.
+- Permiten modificar y probar rápidamente la aplicación.
+- Facilitan la publicación mediante GitHub Pages.
 
-Elegimos esta tecnología porque es sencilla de utilizar, no necesita procesos de compilación y permite crear una aplicación funcional basada en nuestro Figma.
+**Limitaciones:**
 
-**Ventaja:** Podemos desarrollar y publicar el prototipo utilizando herramientas gratuitas, sin instalar frameworks adicionales.
-
-**Limitación:** Al no utilizar un servidor ni una base de datos, el registro será una simulación. Los datos guardados mediante localStorage pertenecen al navegador y no se sincronizan entre dispositivos.
+Al no utilizar un servidor ni una base de datos, el registro funciona como una simulación. Los datos almacenados mediante `localStorage` pertenecen al navegador y no se sincronizan entre dispositivos.
 
 ## Cómo se ejecuta
 
@@ -24,58 +26,58 @@ Para ejecutar el proyecto en una computadora:
 1. Descargar o clonar el repositorio desde GitHub.
 2. Abrir la carpeta del proyecto en Visual Studio Code.
 3. Abrir el archivo `index.html` en un navegador.
-4. Probar el proceso de registro de Supercines.
+4. Probar el proceso de registro y las funcionalidades disponibles.
 
-La plantilla utiliza HTML, CSS y JavaScript, por lo que no necesita instalar React, Vite ni herramientas de compilación.
+La aplicación utiliza HTML, CSS y JavaScript, por lo que no necesita instalar React, Vite ni herramientas de compilación.
 
 ## Cómo se publica
 
 **Plataforma elegida:** GitHub Pages.
 
-La publicación se realizará cuando terminemos de implementar y probar el Sprint 1.
+Para publicar o actualizar la aplicación:
 
-Los pasos serán:
+1. Guardar los cambios realizados en los archivos del proyecto.
+2. Crear un commit con los cambios.
+3. Enviar los cambios al repositorio de GitHub.
+4. Entrar al repositorio y abrir Settings > Pages.
+5. Configurar la publicación desde la rama `main` y la carpeta `/ (root)`.
+6. Guardar la configuración.
+7. Esperar a que GitHub Pages publique la aplicación.
+8. Abrir la URL pública y comprobar que funcione correctamente.
 
-1. Guardar los cambios realizados en Visual Studio Code.
-2. Abrir GitHub Desktop y crear un commit.
-3. Seleccionar "Push origin" para enviar los cambios a GitHub.
-4. Entrar al repositorio en GitHub.
-5. Abrir Settings > Pages.
-6. Configurar la publicación desde la rama `main` y la carpeta `/ (root)`.
-7. Guardar los cambios y comprobar que la aplicación funcione desde la URL pública.
+La URL pública de la aplicación se agregará a este documento una vez que la publicación esté configurada y verificada.
 
-Después de publicar, los nuevos cambios se enviarán mediante GitHub Desktop para actualizar la aplicación.
+**Estado de publicación:** pendiente de verificar.
 
-**Estado actual:** Publicación pendiente. La URL pública se agregará cuando GitHub Pages esté configurado y funcionando.
-
-## Qué tendría que saber otra persona para seguir
+## Qué tendría que saber otra persona para continuar
 
 El proyecto está organizado en las siguientes carpetas y archivos:
 
 - `index.html`: contiene la estructura principal de la aplicación.
-- `css/`: contiene los estilos, colores y características visuales.
+- `css/`: contiene los estilos y características visuales.
 - `js/`: contiene la lógica de navegación, formularios y validaciones.
+- `img/`: contiene las imágenes utilizadas en la aplicación.
 - `docs/`: contiene la documentación del proyecto.
 - `docs/figma/`: contiene las capturas del prototipo original y mejorado.
 - `docs/DESIGN.md`: define los colores, componentes y reglas visuales.
-- `docs/04-backlog.md`: contiene las historias de usuario y la planificación de sprints.
+- `docs/04-backlog.md`: contiene las historias de usuario y la planificación.
 - `docs/05-sprints.md`: registra las funcionalidades desarrolladas y las pruebas.
-- `docs/06-ia.md`: documenta cómo utilizamos la inteligencia artificial.
-- `prompts/`: contiene las instrucciones proporcionadas por el profesor para trabajar con agentes de IA.
+- `docs/06-ia.md`: documenta el uso de inteligencia artificial.
+- `prompts/`: contiene las instrucciones utilizadas durante el desarrollo.
 - `AGENTS.md`: contiene las reglas que debe seguir el agente durante el desarrollo.
 
 ### Almacenamiento de datos
 
-Utilizaremos `localStorage` para conservar los datos necesarios del registro y simular la creación de una cuenta.
+Utilizamos `localStorage` para conservar los datos necesarios del registro y simular la creación de una cuenta.
 
-El prototipo no utilizará una base de datos real ni estará conectado a los servidores de Supercines.
+El prototipo no utiliza una base de datos real ni está conectado a los servidores de Supercines.
 
-No se guardarán contraseñas en localStorage ni se enviarán datos personales a servicios externos. La validación de contraseña se realizará únicamente durante la interacción con el formulario.
+No se deben guardar contraseñas en `localStorage` ni subir datos personales, claves o tokens al repositorio.
 
 ### Continuación del proyecto
 
-Para continuar el desarrollo, otra persona deberá revisar primero `AGENTS.md`, los documentos de `docs/` y las capturas del Figma.
+Para continuar el desarrollo, otra persona deberá revisar primero `AGENTS.md`, los documentos de `docs/` y las capturas del prototipo de Figma.
 
 Después podrá implementar nuevas historias del backlog, respetando el diseño y actualizando la documentación de los cambios.
 
-No se deben subir claves, tokens, contraseñas ni información privada al repositorio.
+Es importante comprobar que la aplicación siga funcionando después de cada modificación.
