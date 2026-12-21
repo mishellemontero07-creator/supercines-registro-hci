@@ -1,16 +1,10 @@
 <!DOCTYPE html>
-<!-- data-vista="todas": la app se adapta al celular y al computador.
-     data-vista="celular": su Figma es solo de teléfono; en el computador se ve dentro de un marco de celular
-     (lo decide docs/DESIGN.md, sección Layout). -->
-<html lang="es" data-vista="todas">
+<html lang="es" data-vista="celular">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proyecto HCI</title>
-  <!-- Para instalarla en el celular (Agregar a pantalla de inicio): nombre e ícono en manifest.json e img/. -->
+  <title>Supercines</title>
   <script>
-    // El manifiesto solo sirve publicado (https). Abierto con doble clic (file://) el navegador lo bloquea
-    // y marca un error en la consola, así que en ese caso no se agrega.
     if (location.protocol !== 'file:') {
       const manifiesto = document.createElement('link');
       manifiesto.rel = 'manifest';
@@ -20,53 +14,173 @@
   </script>
   <link rel="icon" href="img/icono-192.png">
   <link rel="apple-touch-icon" href="img/icono-192.png">
-  <meta name="theme-color" content="#8f0000">
+  <meta name="theme-color" content="#123B78">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header class="barra">
-    <h1>Proyecto HCI</h1>
-  </header>
-
   <main>
-    <!-- Una <section data-pantalla="..."> por pantalla del Figma (docs/03-figma.md).
-         El agente reemplaza estas dos pantallas de muestra con las del proyecto. -->
-    <section data-pantalla="inicio">
-      <h2>La plantilla funciona</h2>
-      <div class="tarjeta">
-        <p>Si ven esta página publicada, GitHub Pages está listo.</p>
-        <p>Siguiente paso: llenen los archivos de la carpeta <code>docs/</code> y pidan al agente la primera historia con <code>prompts/01-arrancar.md</code>.</p>
-      </div>
+    <section data-pantalla="metodo-registro" aria-labelledby="titulo-metodo">
+      <header class="encabezado">
+        <p class="marca" aria-label="Supercines">SUPERCINES</p>
+        <div class="pasos"><span>Paso 1 de 3</span><span>Método</span></div>
+        <div class="progreso" aria-hidden="true"><span class="progreso-paso uno"></span></div>
+      </header>
+      <p class="sobrelinea">MÁS CERCA DEL CINE</p>
+      <h2 id="titulo-metodo">Crear tu cuenta</h2>
+      <p class="texto-secundario">Elige cómo quieres registrarte.</p>
       <div class="acciones">
-        <a class="boton principal" href="#/prueba">Probar la navegación</a>
+        <a class="boton principal ancho" href="#/formulario-correo">Registrarme con correo electrónico</a>
+      </div>
+      <p class="aviso-seguridad">Tus datos están protegidos y tú decides qué compartir.</p>
+    </section>
+
+    <section data-pantalla="formulario-correo" aria-labelledby="titulo-formulario">
+      <header class="encabezado">
+        <a class="boton-icono" href="#/metodo-registro" aria-label="Volver al método de registro">‹</a>
+        <p class="marca" aria-label="Supercines">SUPERCINES</p>
+        <div class="pasos"><span>Paso 2 de 3</span><span>Tus datos</span></div>
+        <div class="progreso" aria-hidden="true"><span class="progreso-paso dos"></span></div>
+      </header>
+      <h2 id="titulo-formulario">Crear cuenta con correo</h2>
+      <p class="texto-secundario">Completa los datos necesarios. El celular es opcional.</p>
+      <form id="formulario-registro" novalidate>
+        <div class="campos-dobles">
+          <label>Nombre
+            <input name="nombre" autocomplete="given-name" placeholder="Ej. Maria" required>
+          </label>
+          <label>Apellido
+            <input name="apellido" autocomplete="family-name" placeholder="Ej. Pérez" required>
+          </label>
+        </div>
+        <label>Correo electrónico
+          <input name="correo" type="email" autocomplete="email" placeholder="tu@email.com" required>
+        </label>
+        <label>Número de celular <span class="etiqueta-opcional">Opcional</span>
+          <input name="celular" type="tel" autocomplete="tel" placeholder="09 999 9999">
+        </label>
+        <label>Contraseña
+          <input name="contrasena" type="password" autocomplete="new-password" minlength="8" maxlength="20" required>
+        </label>
+        <div class="requisitos">
+          <p>Tu contraseña debe incluir:</p>
+          <ul>
+            <li>Entre 8 y 20 caracteres</li>
+            <li>Al menos una letra</li>
+            <li>Al menos un número</li>
+          </ul>
+        </div>
+        <label>Confirmar contraseña
+          <input name="confirmacion" type="password" autocomplete="new-password" required>
+        </label>
+        <p class="ayuda-formulario">El botón se activará cuando completes correctamente los campos necesarios.</p>
+        <div class="acciones acciones-abajo">
+          <button class="boton principal ancho" id="continuar-formulario" type="submit" disabled>Continuar</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-pantalla="terminos-preferencias" aria-labelledby="titulo-terminos">
+      <header class="encabezado">
+        <a class="boton-icono" href="#/formulario-correo" aria-label="Volver a tus datos">‹</a>
+        <p class="marca" aria-label="Supercines">SUPERCINES</p>
+        <div class="pasos"><span>Paso 3 de 3</span><span>Confirmación</span></div>
+        <div class="progreso" aria-hidden="true"><span class="progreso-paso completo"></span></div>
+      </header>
+      <h2 id="titulo-terminos">Términos y preferencias</h2>
+      <p class="texto-secundario">Revisa lo necesario para crear tu cuenta y elige tus preferencias.</p>
+      <div class="tarjeta necesario">
+        <p class="etiqueta-seccion">NECESARIO PARA CREAR TU CUENTA</p>
+        <label class="casilla">
+          <input id="aceptar-terminos" type="checkbox">
+          <span>Acepto los Términos y Condiciones y la Política de Privacidad</span>
+        </label>
+        <p class="nota">Debes aceptar esta opción para crear tu cuenta.</p>
+        <nav class="enlaces-legales" aria-label="Documentos legales">
+          <a href="#/terminos-condiciones">Términos y Condiciones <span aria-hidden="true">›</span></a>
+          <a href="#/politica-privacidad">Política de Privacidad <span aria-hidden="true">›</span></a>
+        </nav>
+        <p class="nota">Toca cada enlace para revisar su contenido.</p>
+      </div>
+      <div class="acciones acciones-abajo">
+        <button class="boton principal ancho" id="crear-cuenta" type="button" disabled>Crear cuenta</button>
       </div>
     </section>
 
-    <section data-pantalla="prueba">
-      <h2>Segunda pantalla</h2>
-      <p>Esta pantalla se abrió con el enlace <code>#/prueba</code>. Así se conectan las pantallas del flujo.</p>
-      <p>Veces que abrieron esta pantalla en este navegador: <strong id="contador">0</strong> (se guarda con <code>js/datos.js</code>).</p>
-      <div class="acciones">
-        <a class="boton" href="#/inicio">Volver</a>
+    <section class="documento-legal" data-pantalla="terminos-condiciones" aria-labelledby="titulo-documento">
+      <div class="hoja-legal">
+        <header class="encabezado-legal">
+          <p class="sobrelinea">INFORMACIÓN LEGAL</p>
+          <h2 id="titulo-documento">Términos y Condiciones</h2>
+          <a class="boton-icono" href="#/terminos-preferencias" aria-label="Cerrar Términos y Condiciones">×</a>
+        </header>
+        <div class="contenido-legal">
+          <h3>Uso de la cuenta</h3>
+          <p>Debes proporcionar información correcta y mantener segura tu cuenta.</p>
+          <h3>Compra y reserva de entradas</h3>
+          <p>Las entradas están sujetas a disponibilidad.</p>
+          <h3>Confirmación de compra</h3>
+          <p>La compra se completa cuando recibes la confirmación correspondiente.</p>
+          <h3>Pagos</h3>
+          <p>Los pagos se procesan mediante los medios habilitados por Supercines.</p>
+          <h3>Cambios y devoluciones</h3>
+          <p>Se aplicarán las condiciones de Supercines para cambios, cancelaciones y devoluciones.</p>
+          <h3>Uso adecuado</h3>
+          <p>La cuenta debe utilizarse únicamente para fines legítimos.</p>
+          <h3>Propiedad intelectual</h3>
+        </div>
+        <a class="boton principal ancho" href="#/terminos-preferencias">Volver</a>
+      </div>
+    </section>
+
+    <section class="documento-legal" data-pantalla="politica-privacidad" aria-labelledby="titulo-politica">
+      <div class="hoja-legal">
+        <header class="encabezado-legal">
+          <h2 id="titulo-politica">Política de Privacidad</h2>
+          <a class="boton-icono" href="#/terminos-preferencias" aria-label="Cerrar Política de Privacidad">×</a>
+        </header>
+        <div class="contenido-legal">
+          <h3>Información recopilada</h3>
+          <p>Podemos recopilar tu nombre, apellido, correo electrónico, celular e información necesaria para administrar la cuenta.</p>
+          <h3>¿Para qué utilizamos tus datos?</h3>
+          <ul>
+            <li>Crear y administrar tu cuenta.</li>
+            <li>Procesar compras y brindar soporte.</li>
+            <li>Mejorar la seguridad.</li>
+            <li>Ofrecer servicios relacionados con Supercines.</li>
+          </ul>
+          <h3>Comunicaciones comerciales</h3>
+          <p class="etiqueta-seccion">SON OPCIONALES</p>
+          <p>Puedes crear tu cuenta sin aceptar publicidad.</p>
+          <h3>Protección de datos</h3>
+          <p>Aplicamos medidas razonables para proteger tu información personal.</p>
+          <h3>Tus derechos</h3>
+          <p>Puedes solicitar acceso, actualización, rectificación, eliminación, oposición o revocación de tu consentimiento cuando corresponda.</p>
+        </div>
+        <a class="boton principal ancho" href="#/terminos-preferencias">Volver</a>
+      </div>
+    </section>
+
+    <section data-pantalla="registro-exitoso" aria-labelledby="titulo-exito">
+      <header class="encabezado">
+        <p class="marca" aria-label="Supercines">SUPERCINES</p>
+      </header>
+      <div class="exito">
+        <span class="icono-exito" role="img" aria-label="Registro completado">✓</span>
+        <p class="etiqueta-exito">Registro completado</p>
+        <h2 id="titulo-exito">¡Tu cuenta está lista!</h2>
+        <p class="texto-secundario">Ya puedes comprar entradas, elegir tus asientos y disfrutar de Supercines.</p>
+      </div>
+      <div class="acciones acciones-abajo">
+        <button class="boton principal ancho" type="button" disabled>Explorar películas</button>
+        <button class="boton ancho" type="button" disabled>Ir a mi cuenta</button>
       </div>
     </section>
   </main>
 
-  <!-- Scripts normales (sin type="module"), para que funcione también con doble clic. -->
   <script src="js/datos.js"></script>
   <script src="js/app.js"></script>
-  <script>
-    // Muestra de cómo guardar un dato: borrar cuando el agente construya la primera historia.
-    window.addEventListener('hashchange', function () {
-      if (location.hash === '#/prueba') {
-        const veces = Datos.leer('visitas', 0) + 1;
-        Datos.guardar('visitas', veces);
-        document.getElementById('contador').textContent = veces;
-      }
-    });
-  </script>
 </body>
 </html>

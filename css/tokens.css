@@ -2,29 +2,30 @@
    Los componentes usan estas variables; no escriban colores ni tamaños sueltos en estilos.css. */
 :root {
   /* Colores */
-  --color-primary: #8f0000;
+  --color-primary: #123b78;
   --color-on-primary: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-alt: #f6f1f1;
-  --color-on-surface: #222222;
-  --color-on-surface-muted: #555555;
-  --color-line: #cccccc;
-  --color-success: #2e7d32;
-  --color-error: #c62828;
-  --color-focus: #1565c0;
+  --color-surface-alt: #f8f9fd;
+  --color-on-surface: #102a4c;
+  --color-on-surface-muted: #687586;
+  --color-line: #dce3ed;
+  --color-success: #16845c;
+  --color-error: #c83f42;
+  --color-focus: #2458b6;
+  --color-accent: #f4c900;
 
   /* Tipografía */
   --font-family: Arial, Helvetica, sans-serif;
-  --font-size-title: 24px;
-  --font-size-body: 18px;
+  --font-size-title: 26px;
+  --font-size-body: 16px;
   --font-size-label: 16px;
   --font-weight-bold: 700;
   --line-height-title: 1.25;
   --line-height-body: 1.5;
 
   /* Radios */
-  --rounded-sm: 4px;
-  --rounded-md: 8px;
+  --rounded-sm: 8px;
+  --rounded-md: 12px;
 
   /* Espaciado */
   --space-xs: 4px;
@@ -33,11 +34,15 @@
   --space-lg: 24px;
   --space-xl: 32px;
   --touch-target: 44px;
+  --control-height: 48px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --focus-width: 3px;
   --content-width: 640px;
 
   /* Marco de celular (solo con data-vista="celular", en pantallas anchas) */
-  --color-frame: #222222;
-  --color-backdrop: #e6e6e6;
+  --color-frame: #243b60;
+  --color-backdrop: #e9eef6;
   --frame-width: 390px;
   --frame-height: 844px;
   --frame-border: 12px;

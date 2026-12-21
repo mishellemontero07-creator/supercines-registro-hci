@@ -1,7 +1,4 @@
-/* Navegación entre pantallas.
-   Cada pantalla del Figma es una <section data-pantalla="nombre"> en index.html.
-   Para ir a una pantalla: un enlace <a href="#/nombre"> o, desde código, irA('nombre').
-   La primera <section> es la pantalla de inicio. */
+/* Navegación entre pantallas del registro. */
 
 function pantallas() {
   return Array.from(document.querySelectorAll('section[data-pantalla]'));
@@ -34,3 +31,58 @@ function irA(nombre) {
 
 window.addEventListener('hashchange', function () { mostrar(pantallaDeLaUrl()); });
 document.addEventListener('DOMContentLoaded', function () { mostrar(pantallaDeLaUrl()); });
+
+document.addEventListener('DOMContentLoaded', function () {
+  const formulario = document.getElementById('formulario-registro');
+  const botonContinuar = document.getElementById('continuar-formulario');
+  const casillaTerminos = document.getElementById('aceptar-terminos');
+  const botonCrear = document.getElementById('crear-cuenta');
+
+  function formularioValido() {
+    const datos = new FormData(formulario);
+    const nombre = String(datos.get('nombre')).trim();
+    const apellido = String(datos.get('apellido')).trim();
+    const correo = formulario.elements.correo;
+    const contrasena = formulario.elements.contrasena.value;
+    const confirmacion = formulario.elements.confirmacion.value;
+    const tieneLetra = /\p{L}/u.test(contrasena);
+    const tieneNumero = /\d/.test(contrasena);
+
+    return nombre.length > 0 &&
+      apellido.length > 0 &&
+      correo.validity.valid &&
+      contrasena.length >= 8 &&
+      contrasena.length <= 20 &&
+      tieneLetra &&
+      tieneNumero &&
+      contrasena === confirmacion;
+  }
+
+  formulario.addEventListener('input', function () {
+    botonContinuar.disabled = !formularioValido();
+  });
+
+  formulario.addEventListener('submit', function (evento) {
+    evento.preventDefault();
+    if (formularioValido()) irA('terminos-preferencias');
+  });
+
+  casillaTerminos.addEventListener('change', function () {
+    botonCrear.disabled = !casillaTerminos.checked;
+  });
+
+  botonCrear.addEventListener('click', function () {
+    if (!casillaTerminos.checked) return;
+
+    const datos = new FormData(formulario);
+    // Solo se conserva la información necesaria; la contraseña nunca se guarda.
+    Datos.guardar('registro', {
+      nombre: String(datos.get('nombre')).trim(),
+      apellido: String(datos.get('apellido')).trim(),
+      correo: String(datos.get('correo')).trim(),
+      celular: String(datos.get('celular')).trim(),
+      aceptaTerminos: true
+    });
+    irA('registro-exitoso');
+  });
+});

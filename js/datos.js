@@ -3,10 +3,9 @@
      Datos.guardar('reservas', lista);
      const lista = Datos.leer('reservas', []);   // [] si todavía no hay nada
      Datos.borrar('reservas');
-   PREFIJO separa los datos de esta app de los de otras apps abiertas en el mismo navegador:
-   cámbienlo por el nombre corto de su proyecto. */
+   PREFIJO separa los datos de Supercines de los de otras apps del mismo navegador. */
 const Datos = (function () {
-  const PREFIJO = 'mi-proyecto-hci:';
+  const PREFIJO = 'supercines:';
 
   function leer(clave, porDefecto) {
     try {
