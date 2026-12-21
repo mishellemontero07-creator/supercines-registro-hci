@@ -138,3 +138,23 @@ Ninguna de las tres necesita archivos de configuración. Si usan Netlify o Verce
 ## Uso de IA
 
 Se permite y se espera, pero se declara: `docs/06-ia.md` dice qué herramienta usaron, para qué y qué corrigieron ustedes. Antes de entregar revisen que no quede texto de la IA sin editar (respuestas del chat pegadas, "Lorem ipsum", `TODO:`).
+## Funcionalidades principales
+
+La aplicación de Supercines busca mejorar la experiencia de registro de nuevos usuarios mediante un formulario sencillo e intuitivo.
+
+Entre sus principales funcionalidades se encuentran:
+
+- Registro mediante correo electrónico.
+- Validación de los campos del formulario.
+- Opción para mostrar u ocultar la contraseña.
+- Información sobre términos y condiciones.
+- Gestión de preferencias relacionadas con promociones.
+- Mensajes de validación para orientar al usuario durante el registro.
+
+## Tecnologías utilizadas
+
+El proyecto fue desarrollado utilizando HTML, CSS y JavaScript. Para su elaboración se utilizaron herramientas como Visual Studio Code y GitHub Copilot.
+
+## Diseño adaptable
+
+La interfaz está diseñada para visualizarse tanto en computadores como en dispositivos móviles.
